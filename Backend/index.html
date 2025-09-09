@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Public Bus Tracking - Ola Maps</title>
+  <meta charset="utf-8" />
+  <style>
+    #map {
+      height: 100vh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+  <!-- Ola Maps Web SDK -->
+  <script src="https://maps.olakrutrim.com/sdk/web.js?key=YHoPr41QI6YCEeN29OHkTeQUbPNEcnT98Upv6xdM"></script>
+</head>
+<body>
+  <h2>Public Bus Tracking - Live Map (Ola Maps)</h2>
+  <div id="map"></div>
+
+  <script>
+    window.onload = function () {
+      // Bareilly center coordinates
+      const bareilly = [79.4304, 28.3670]; // [lng, lat]
+
+      // Initialize the map
+      const map = new OlaMaps.Map({
+        container: "map",
+        center: bareilly,
+        zoom: 10,
+      });
+
+      // Stops (markers)
+      const stops = [
+        { name: "Bareilly", lat: 28.3670, lng: 79.4304 },
+        { name: "Satelite", lat: 28.3800, lng: 79.4500 },
+        { name: "Pilibhit", lat: 28.6300, lng: 79.8000 },
+        { name: "Shahjahanpur", lat: 27.8800, lng: 79.9100 },
+        { name: "Nektia", lat: 28.4700, lng: 79.5100 },
+        { name: "Bareilly Junction", lat: 28.3675, lng: 79.4319 },
+        { name: "Faridpur", lat: 28.3570, lng: 79.4404 },
+        { name: "Invertis University", lat: 28.3970, lng: 79.4704 },
+        { name: "Future University", lat: 28.3170, lng: 79.4004 },
+      ];
+
+      // Add markers
+      stops.forEach((stop) => {
+        new OlaMaps.Marker({
+          map,
+          position: [stop.lng, stop.lat],
+          popup: stop.name,
+        });
+      });
+    };
+  </script>
+</body>
+</html>
